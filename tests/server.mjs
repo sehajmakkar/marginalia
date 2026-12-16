@@ -18,5 +18,5 @@ export const start = () => new Promise((resolve) => {
     if (csp) res.setHeader('content-security-policy', csp);
     const base = 'body { font: 18px/1.6 Georgia, serif; width: 600px; margin: 60px auto }';
     res.end(`<!doctype html><title>Test page</title>${csp ? '' : `<style>${base} ${css}</style>`}<main id="m">${body}</main>`);
-  }).listen(0, () => resolve({ url: `http://localhost:${server.address().port}`, close: () => server.close() }));
+  }).listen(0, 'localhost', () => resolve({ url: `http://localhost:${server.address().port}`, close: () => server.close() }));
 });

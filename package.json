@@ -1,0 +1,13 @@
+{
+  "name": "marginalia",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension for highlighting, annotating and drawing on articles",
+  "scripts": {
+    "test": "node tests/marks.test.mjs && node tests/article.test.mjs",
+    "test:local": "node tests/marks.test.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,35 @@
+/* Text highlights are painted with the CSS Custom Highlight API, so the page's
+   own HTML is never changed. */
+::highlight(mg-yellow) { background-color: #ffe27a; }
+::highlight(mg-green)  { background-color: #b5ebb0; }
+::highlight(mg-blue)   { background-color: #b3dcff; }
+::highlight(mg-pink)   { background-color: #ffc2dc; }
+::highlight(mg-orange) { background-color: #ffcf9e; }
+::highlight(mg-flash)  { background-color: #ff9d2e; color: #1c1c1a; }
+
+/* On pages that are dark already, light text on a light highlight is unreadable. */
+html[data-marginalia-native-dark] *::highlight(mg-yellow),
+html[data-marginalia-native-dark] *::highlight(mg-green),
+html[data-marginalia-native-dark] *::highlight(mg-blue),
+html[data-marginalia-native-dark] *::highlight(mg-pink),
+html[data-marginalia-native-dark] *::highlight(mg-orange) { color: #1c1c1a; }
+
+/* Deeper shades under dark mode, which flips them to a brighter highlight. */
+html[data-marginalia-dark] *::highlight(mg-yellow) { background-color: #d9b02c; }
+html[data-marginalia-dark] *::highlight(mg-green)  { background-color: #7cc974; }
+html[data-marginalia-dark] *::highlight(mg-blue)   { background-color: #7ab6ea; }
+html[data-marginalia-dark] *::highlight(mg-pink)   { background-color: #ec8db5; }
+html[data-marginalia-dark] *::highlight(mg-orange) { background-color: #eda05c; }
+
+/* Dark mode: flip lightness, keep hue. Pictures and video are flipped back. */
+html[data-marginalia-dark]:not(:has(:fullscreen)) {
+  filter: invert(0.9) hue-rotate(180deg) !important;
+  background-color: var(--marginalia-canvas, #fff) !important;
+}
+html[data-marginalia-dark]:not(:has(:fullscreen)) :is(img, video, iframe, embed, object, canvas, svg image, [style*="background-image"]:empty) {
+  filter: contrast(1.25) invert(1) hue-rotate(180deg) !important;
+}
+@media print {
+  html[data-marginalia-dark], html[data-marginalia-dark] * { filter: none !important; }
+  marginalia-ui { display: none !important; }
+}

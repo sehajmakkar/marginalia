@@ -81,3 +81,7 @@ Tests need Node 20 or later and an installed Chrome. They drive it with real mou
 
 - [ARCHITECTURE.md](ARCHITECTURE.md): how it works, and how marks find their place again
 - [DESIGN.md](DESIGN.md): how it looks and behaves, and why
+
+## License
+
+[MIT](LICENSE). Use it, change it and share it.
